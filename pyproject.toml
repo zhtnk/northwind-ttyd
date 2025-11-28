@@ -1,0 +1,45 @@
+[project]
+name = "northwind-ttyd"
+version = "0.1.0"
+description = "Northwind talk-to-your-data experiments"
+requires-python = ">=3.13"
+dependencies = [
+    "black>=25.11.0",
+    "fastapi>=0.122.0",
+    "langchain>=1.1.0",
+    "langchain-classic>=1.0.0",
+    "langchain-community>=0.4.1",
+    "langchain-openai>=1.1.0",
+    "langfuse>=3.10.1",
+    "psycopg[binary]>=3.2.13",
+    "python-dotenv>=1.2.1",
+    "uvicorn[standard]>=0.38.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+
+[project.scripts]
+ttyd-agent = "northwind_sql_dummy_agent.main:main"
+ttyd-api = "northwind_sql_agent.api:run"
